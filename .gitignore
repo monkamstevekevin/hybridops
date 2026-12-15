@@ -1,0 +1,11 @@
+gitignore
+# Terraform : jamais publier l'état ni les secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+.terraform.lock.hcl.bak
+# Divers
+.DS_Store
+*.env
