@@ -1,0 +1,50 @@
+  <!doctype html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HybridOps — Steve Monkam</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+           background:#0f172a; color:#e2e8f0; display:flex; min-height:100vh;
+           align-items:center; justify-content:center; padding:16px; }
+    main { max-width:720px; width:100%; background:#1e293b; border-radius:14px;
+           padding:32px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { color:#94a3b8; margin:0 0 24px; }
+    .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0 24px; }
+    .step { background:#334155; padding:8px 12px; border-radius:8px; font-weight:600; }
+    .arrow { color:#38bdf8; font-weight:700; }
+    ul { padding-left:20px; line-height:1.7; }
+    a { color:#38bdf8; }
+    footer { margin-top:24px; color:#64748b; font-size:13px; }
+  </style>
+  </head>
+  <body>
+  <main>
+    <h1>HybridOps</h1>
+    <p class="sub">Hybrid infrastructure as code — by Steve Kevin Monkam, Systems Administrator</p>
+
+    <p>This page runs in a <b>Docker container</b> that I built, deployed to
+       <b>Azure App Service</b> by <b>Terraform</b>. Nothing was clicked by hand:
+       the whole environment can be created and destroyed with one command.</p>
+
+    <div class="flow">
+      <span class="step">Dockerfile</span><span class="arrow">→</span>
+      <span class="step">Container image</span><span class="arrow">→</span>
+      <span class="step">Terraform</span><span class="arrow">→</span>
+      <span class="step">Azure App Service</span>
+    </div>
+
+    <ul>
+      <li><b>Docker</b>: custom image based on nginx:alpine</li>
+      <li><b>Terraform</b>: resource group, App Service plan and Linux Web App, with variables and outputs</li>
+      <li><b>Azure</b>: deployed on demand, removed with <code>terraform destroy</code> to control costs</li>
+    </ul>
+
+    <p>Source code: <a href="https://github.com/monkamstevekevin/hybridops">github.com/monkamstevekevin/hybridops</a></p>
+
+    <footer>Part of my HybridOps portfolio — on-premises (Proxmox) + Azure, fully as code.</footer>
+  </main>
+  </body>
+  </html>
