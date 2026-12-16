@@ -6,6 +6,7 @@ gitignore
 *.tfvars
 crash.log
 .terraform.lock.hcl.bak
+*tfplan
 # Divers
 .DS_Store
 *.env
